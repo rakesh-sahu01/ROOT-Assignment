@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        :root {
+            --main-color: blue;
+            --bg-color: red;
+            --bg-color-btn: violet;
+        }
+
+        p {
+            color: var(--main-color);
+        }
+
+        h1 {
+            background-color: var(--bg-color);
+        }
+
+        button {
+            background-color: var(--bg-color-btn);
+            padding: 20px 50px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>This bg color is used by :root</h1>
+    <p>This text uses color from :root</p>
+    <button id="themeBtn">Button</button>
+
+    <script>
+        const btn = document.getElementById("themeBtn");
+
+        let toggled = false;
+
+        btn.addEventListener("click", () => {
+            if (!toggled) {
+                document.body.style.setProperty("--main-color", "black");
+                document.body.style.setProperty("--bg-color", "white");
+                document.body.style.setProperty("--bg-color-btn", "green");
+            } else {
+                document.body.style.setProperty("--main-color", "blue");
+                document.body.style.setProperty("--bg-color", "red");
+                document.body.style.setProperty("--bg-color-btn", "violet");
+            }
+
+            toggled = !toggled;
+        });
+    </script>
+</body>
+
+</html>
